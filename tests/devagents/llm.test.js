@@ -36,6 +36,7 @@ beforeEach(() => {
   vi.stubEnv("DEVAGENTS_CEREBRAS_MODEL", "");
   vi.stubEnv("DEVAGENTS_MISTRAL_KEY", "");
   vi.stubEnv("DEVAGENTS_MISTRAL_MODEL", "");
+  vi.stubEnv("DEVAGENTS_CLOUDFLARE_TOKEN", "");
 });
 
 afterEach(() => {
@@ -120,6 +121,45 @@ describe("providerChain", () => {
     const chain = providerChain("gsk_user");
     expect(chain[0]).toMatchObject({ name: "own", apiKey: "gsk_user" });
     expect(chain[1].name).toBe("groq");
+  });
+});
+
+describe("Cloudflare Workers AI", () => {
+  const settings = {
+    DEVAGENTS_CLOUDFLARE_ACCOUNT_ID: "0123456789abcdef0123456789abcdef",
+    DEVAGENTS_CLOUDFLARE_TOKEN: "test-token",
+    DEVAGENTS_CLOUDFLARE_MODEL: "@cf/example/model",
+  };
+
+  it("sends chat requests to the configured account with the shared token", async () => {
+    vi.stubEnv("DEVAGENTS_GROQ_KEY", "");
+    vi.stubEnv("DEVAGENTS_GEMINI_KEY", "");
+    for (const [key, value] of Object.entries(settings)) vi.stubEnv(key, value);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValueOnce(good()));
+
+    expect((await ask()).value).toEqual({ answer: "hi" });
+    const [url, request] = fetch.mock.calls[0];
+    expect(url).toBe(
+      "https://api.cloudflare.com/client/v4/accounts/0123456789abcdef0123456789abcdef/ai/v1/chat/completions",
+    );
+    expect(request.headers.Authorization).toBe("Bearer test-token");
+    expect(JSON.parse(request.body).model).toBe("@cf/example/model");
+  });
+
+  it.each(Object.keys(settings))("skips Cloudflare without %s", (key) => {
+    expect(providerChain(null, { ...settings, [key]: "" })).toEqual([]);
+  });
+
+  it("skips invalid account paths and keeps the configured preset ahead of duplicates", () => {
+    expect(providerChain(null, { ...settings, DEVAGENTS_CLOUDFLARE_ACCOUNT_ID: "a/b" })).toEqual([]);
+    const chain = providerChain(null, {
+      ...settings,
+      DEVAGENTS_EXTRA_PROVIDERS: JSON.stringify([
+        { name: "cloudflare", baseUrl: "https://extra.test", apiKey: "extra", model: "m" },
+      ]),
+    });
+    expect(chain.map((p) => p.name)).toEqual(["cloudflare"]);
+    expect(chain[0].apiKey).toBe("test-token");
   });
 });
 

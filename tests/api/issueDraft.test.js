@@ -37,6 +37,7 @@ beforeEach(() => {
   vi.stubEnv("KV_REST_API_URL", REDIS);
   vi.stubEnv("KV_REST_API_TOKEN", "t");
   vi.stubEnv("DEVAGENTS_ENABLED", "true");
+  vi.stubEnv("DEVAGENTS_CLOUDFLARE_TOKEN", "");
   vi.stubEnv("DEVAGENTS_GROQ_KEY", "groq-key");
   vi.stubEnv("DEVAGENTS_GROQ_MODEL", "groq-model");
   vi.stubEnv("DEVAGENTS_GROQ_LIGHT_MODEL", "small-model");

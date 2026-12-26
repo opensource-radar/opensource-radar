@@ -35,8 +35,11 @@ Every provider you add is another place to send requests when the others are bus
 | Google Gemini | `DEVAGENTS_GEMINI_KEY`, `DEVAGENTS_GEMINI_MODEL` | `https://generativelanguage.googleapis.com/v1beta/openai` |
 | Cerebras | `DEVAGENTS_CEREBRAS_KEY`, `DEVAGENTS_CEREBRAS_MODEL` | `https://api.cerebras.ai/v1` |
 | Mistral | `DEVAGENTS_MISTRAL_KEY`, `DEVAGENTS_MISTRAL_MODEL` | `https://api.mistral.ai/v1` |
+| [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/) | `DEVAGENTS_CLOUDFLARE_ACCOUNT_ID`, `DEVAGENTS_CLOUDFLARE_TOKEN`, `DEVAGENTS_CLOUDFLARE_MODEL` | `https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1` |
 | A FreeLLMAPI server you host | `DEVAGENTS_FREELLM_URL`, `DEVAGENTS_FREELLM_KEY`, `DEVAGENTS_FREELLM_MODEL` (defaults to `auto`) | Your server's `https://` address, ending in `/v1` |
 | Any other OpenAI-compatible provider | `DEVAGENTS_EXTRA_PROVIDERS` | You give it, in the list below |
+
+For Workers AI, set the Cloudflare account ID, API token and full model name on the server. Choose a chat model that supports JSON output. DevAgents builds the account URL for you and skips the preset if any setting is missing.
 
 Rules:
 

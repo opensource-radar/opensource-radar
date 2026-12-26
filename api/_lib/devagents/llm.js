@@ -121,6 +121,19 @@ export function providerChain(userKey, env = process.env, { light = false } = {}
     }
   }
 
+  // Workers AI uses an account-specific endpoint for the shared token.
+  const accountId = env.DEVAGENTS_CLOUDFLARE_ACCOUNT_ID?.trim();
+  const token = env.DEVAGENTS_CLOUDFLARE_TOKEN?.trim();
+  const model = env.DEVAGENTS_CLOUDFLARE_MODEL?.trim();
+  if (accountId && /^[a-zA-Z0-9_-]+$/.test(accountId) && token && model) {
+    chain.push({
+      name: "cloudflare",
+      baseUrl: `https://api.cloudflare.com/client/v4/accounts/${accountId}/ai/v1`,
+      apiKey: token,
+      model,
+    });
+  }
+
   const freeLlmUrl = httpsUrl(env.DEVAGENTS_FREELLM_URL);
   if (freeLlmUrl && env.DEVAGENTS_FREELLM_KEY) {
     chain.push({

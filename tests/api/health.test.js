@@ -38,6 +38,7 @@ beforeEach(() => {
   vi.stubEnv("DEVAGENTS_ENABLED", "true");
   vi.stubEnv("DEVAGENTS_REDIS_URL", DA_STORE_URL);
   vi.stubEnv("DEVAGENTS_REDIS_TOKEN", "da-token");
+  vi.stubEnv("DEVAGENTS_CLOUDFLARE_TOKEN", "");
   vi.stubEnv("DEVAGENTS_GROQ_KEY", "groq-test-key");
   vi.stubEnv("DEVAGENTS_GROQ_MODEL", "test-model");
   vi.stubEnv("DEVAGENTS_GEMINI_KEY", "gemini-test-key");

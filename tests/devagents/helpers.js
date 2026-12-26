@@ -103,6 +103,7 @@ export function enableDevAgents() {
   vi.stubEnv("DEVAGENTS_ALLOWED_LOGINS", "");
   vi.stubEnv("DEVAGENTS_REDIS_URL", REDIS_URL);
   vi.stubEnv("DEVAGENTS_REDIS_TOKEN", "t");
+  vi.stubEnv("DEVAGENTS_CLOUDFLARE_TOKEN", "");
   vi.stubEnv("DEVAGENTS_GROQ_KEY", "groq-key");
   vi.stubEnv("DEVAGENTS_GROQ_MODEL", "groq-model");
   vi.stubEnv("DEVAGENTS_GEMINI_KEY", "");

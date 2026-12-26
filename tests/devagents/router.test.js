@@ -156,6 +156,7 @@ describe("askJson routing", () => {
     vi.spyOn(Math, "random").mockReturnValue(0.5);
     vi.stubEnv("DEVAGENTS_REDIS_URL", REDIS_URL);
     vi.stubEnv("DEVAGENTS_REDIS_TOKEN", "t");
+    vi.stubEnv("DEVAGENTS_CLOUDFLARE_TOKEN", "");
     vi.stubEnv("DEVAGENTS_GROQ_KEY", "groq-key");
     vi.stubEnv("DEVAGENTS_GROQ_MODEL", "groq-model");
     vi.stubEnv("DEVAGENTS_GEMINI_KEY", "gemini-key");
